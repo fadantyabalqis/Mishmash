@@ -1,0 +1,439 @@
+/* Mishmash Theme Variables */
+:root {
+    /* Background utama disamakan persis dengan warna krem logo */
+    --bg-color: #F7F5E9;         /* Krem logo (latar utama web) */
+    --card-bg: #FFFFFF;          /* Putih bersih untuk kartu postingan & navbar */
+    --input-bg: #FFFFFF;         /* Putih bersih untuk kolom input */
+    
+    /* Elemen Teks & Aksesori */
+    --text-color: #18181B;        /* Hitam charcoal pekat untuk teks & ikon */
+    --text-muted: #71717A;       /* Abu-abu untuk teks sekunder/tanggal */
+    --border-color: #E4E4E7;     /* Garis tepi tipis pembatas kartu */
+    --primary-color: #8CC63F;    /* Hijau limau aksen tombol & hashtag */
+}
+
+[data-theme="dark"] {
+    --bg-color: #09090B;         /* Hitam pekat untuk background utama mode gelap */
+    --card-bg: #18181B;          /* Charcoal gelap untuk kartu postingan */
+    --input-bg: #27272A;         /* Abu gelap untuk kolom input */
+    
+    --text-color: #F7F5E9;        /* Teks krem di mode gelap */
+    --text-muted: #A1A1AA;
+    --border-color: #27272A;
+    --primary-color: #8CC63F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    min-height: 100vh;
+    position: relative;
+    padding-top: 100px;
+    padding-bottom: 70px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Navbar Atas Fixed */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 480px;
+    height: 50px;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+/* Video Vertikal HP Utuh (Tidak Ter-crop) & Ringkas di Beranda */
+.feed-video {
+    width: 100% !important;
+    max-height: 380px !important; /* Dibatasi tingginya agar pas di kartu */
+    object-fit: contain !important; /* Kunci agar bentuk video vertikal tidak terpotong */
+    background-color: #000000; /* Background hitam manis di area sisa video */
+    border-radius: 12px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+/* Styling Modal Balasan Pop-up */
+.modal-reply {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.modal-reply.active { display: flex; }
+
+.modal-reply-content {
+    background: var(--card-bg);
+    color: var(--text-color);
+    width: 100%;
+    max-width: 440px;
+    max-height: 85vh;
+    border-radius: 16px;
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.target-post-preview {
+    background: var(--input-bg);
+    border-left: 3px solid var(--primary-color);
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.modal-reply-content textarea {
+    width: 100%;
+    padding: 10px;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    outline: none;
+    resize: none;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.existing-comments {
+    margin-top: 16px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.comment-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+.comment-item strong { color: var(--text-color); }
+.comment-item p { color: var(--text-muted); margin-top: 2px; }
+/* Memaksa Logo Berada Tepat di Tengah Layar Navbar */
+.top-navbar img.logo {
+    height: 36px;
+    width: 36px;
+    object-fit: contain;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.top-navbar .nav-right-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.user-avatar-btn img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-avatar-btn i {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+/* Sub Navbar Tabs */
+.sub-navbar {
+    position: fixed;
+    top: 50px;
+    width: 100%;
+    max-width: 480px;
+    height: 50px;
+    background: var(--card-bg);
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 900;
+}
+
+.sub-navbar a {
+    flex: 1;
+    text-align: center;
+    line-height: 50px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.sub-navbar a.active {
+    color: var(--text-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* Form Posting */
+.create-post {
+    padding: 16px;
+    border-bottom: 8px solid var(--bg-color);
+}
+
+.create-post textarea {
+    width: 100%;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    resize: none;
+    font-size: 14px;
+    outline: none;
+}
+
+.category-select-group label {
+    font-size: 11px;
+    background: var(--bg-color);
+    color: var(--text-muted);
+    padding: 4px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.category-select-group input[type="checkbox"]:checked + span {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.btn-post {
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Feed & Posts */
+.feed { padding: 0 16px; }
+
+.post {
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 0;
+}
+
+.post .username {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+.post .content {
+    color: var(--text-color);
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.post img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 8px;
+}
+
+/* Bottom Toolbar */
+.bottom-toolbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    height: 60px;
+    background: var(--card-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.bottom-toolbar a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.bottom-toolbar a.active {
+    color: var(--text-color);
+}
+
+/* Floating Action Button (Tombol +) */
+.fab-post {
+    position: fixed;
+    bottom: 75px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 999;
+    transition: transform 0.2s, background-color 0.2s;
+    border: none;
+}
+
+.fab-post:hover {
+    transform: scale(1.05);
+}
+
+/* Modal Popup Form Posting */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 16px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    color: var(--text-color);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: modalSlideUp 0.25s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-content textarea {
+    width: 100%;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+    resize: none;
+    font-size: 15px;
+    outline: none;
+}
+
+/* Lightbox Modal Fullscreen Media */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.lightbox-overlay.active {
+    display: flex;
+}
+
+.lightbox-overlay img, .lightbox-overlay video {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #ffffff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
